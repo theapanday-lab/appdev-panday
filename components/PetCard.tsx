@@ -1,16 +1,26 @@
-// components/PetCard.tsx
 import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Pet } from "../types";
+import { Ionicons } from "@expo/vector-icons";
 
 type PetCardProps = {
   pet: Pet;
-  deletePet: () => void;
   onPress?: () => void; // optional for navigating to profile
+  deletePet?: (id: string) => void; // optional delete callback
 };
 
-export default function PetCard({ pet, deletePet, onPress }: PetCardProps) {
+export default function PetCard({ pet, onPress, deletePet }: PetCardProps) {
   return (
     <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.8}>
+      {/* DELETE BUTTON */}
+      {deletePet && (
+        <TouchableOpacity
+          style={styles.deleteButton}
+          onPress={() => deletePet(pet.id)}
+        >
+          <Ionicons name="trash-outline" size={20} color="#fff" />
+        </TouchableOpacity>
+      )}
+
       {/* PET IMAGE */}
       <Image
         source={{ uri: pet.image || pet.defaultImage || "https://i.imgur.com/7k5rJ2B.png" }}
@@ -18,15 +28,14 @@ export default function PetCard({ pet, deletePet, onPress }: PetCardProps) {
       />
 
       {/* PET NAME & TYPE */}
-      <View style={styles.header}>
-        <Text style={styles.name}>{pet.name}</Text>
-        <Text style={styles.type}>{pet.type}</Text>
-      </View>
+      <Text style={styles.name}>{pet.name}</Text>
+      <Text style={styles.type}>{pet.type}</Text>
 
       {/* AGE */}
-      <Text style={styles.age}>Age: {pet.age} {pet.age > 1 ? "years" : "year"}</Text>
-
-     
+      <Text style={styles.age}>
+        Age: {pet.age} {pet.age > 1 ? "years" : "year"}
+      </Text>
+    </TouchableOpacity>
   );
 }
 
@@ -43,6 +52,16 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 },
     shadowRadius: 10,
     elevation: 5,
+    position: "relative", // needed for delete button
+  },
+  deleteButton: {
+    position: "absolute",
+    top: 10,
+    right: 10,
+    backgroundColor: "#f44336",
+    borderRadius: 12,
+    padding: 4,
+    zIndex: 2,
   },
   petImage: {
     width: 90,
@@ -50,43 +69,22 @@ const styles = StyleSheet.create({
     borderRadius: 45,
     marginBottom: 10,
   },
-  header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: "100%",
-    marginBottom: 5,
-  },
   name: {
     fontWeight: "bold",
     fontSize: 16,
     color: "#333",
+    textAlign: "center",
   },
   type: {
     fontSize: 14,
     fontWeight: "600",
     color: "#4CAF50",
+    textAlign: "center",
+    marginBottom: 4,
   },
   age: {
     fontSize: 14,
     color: "#666",
-    marginBottom: 10,
-  },
-  footer: {
-    width: "100%",
-    flexDirection: "row",
-    justifyContent: "flex-end",
-  },
-  deleteButton: {
-    backgroundColor: "#f44336",
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 15,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  deleteText: {
-    color: "#fff",
-    fontWeight: "bold",
-    fontSize: 12,
+    textAlign: "center",
   },
 });

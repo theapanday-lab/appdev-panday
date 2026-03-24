@@ -97,19 +97,20 @@ export default function Home() {
       </View>
 
       {/* PET GRID USING PETCARD */}
-     <FlatList
-       data={filteredPets}
-       keyExtractor={(item) => item.id}
-       numColumns={2}
-       renderItem={({ item }) => (
-    <PetCard
-      pet={item}
-      onPress={() => router.push(`/petprofile?id=${item.id}`)}
-    />
- )}
-    contentContainerStyle={{ paddingBottom: 140 }}
-   showsVerticalScrollIndicator={false}
-/>
+      <FlatList
+        data={filteredPets}
+        keyExtractor={(item) => item.id}
+        numColumns={2}
+        renderItem={({ item }) => (
+          <PetCard
+            pet={item}
+            onPress={() => router.push(`/petprofile?id=${item.id}`)}
+            deletePet={() => deletePet(item.id)}
+          />
+        )}
+        contentContainerStyle={{ paddingBottom: 140 }}
+        showsVerticalScrollIndicator={false}
+      />
 
       {/* NAVBAR */}
       <View style={styles.navBar}>

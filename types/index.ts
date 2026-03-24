@@ -1,7 +1,7 @@
 // types/index.ts
 export type Task = {
   id: string;
-  type: string;   // <- allow any string
+  type: string;  
   date: string;
   done: boolean;
 };
@@ -11,10 +11,10 @@ export type Pet = {
   name: string;
   type: string;
   age: number;
-  image?: string | null;    // uploaded image URL
+  image?: string | null;    
   tasks: Task[];
-  details?: string;         // optional description
-  defaultImage?: string;    // optional default image for UI
+  details?: string;        
+  defaultImage?: string;    
   breed?: string;
   gender?: string;
   weight?: number;
