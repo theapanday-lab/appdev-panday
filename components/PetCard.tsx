@@ -1,6 +1,6 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import { Pet } from "../types";
 import { Ionicons } from "@expo/vector-icons";
+import { Image, StyleSheet, Text, TouchableOpacity } from "react-native";
+import { Pet } from "../types";
 
 type PetCardProps = {
   pet: Pet;
@@ -46,13 +46,13 @@ const styles = StyleSheet.create({
     padding: 15,
     margin: 10,
     alignItems: "center",
-    width: "48%", // for 2-column grid in Home.tsx
+    width: "45%", // for 2-column grid in Home.tsx
     shadowColor: "#000",
     shadowOpacity: 0.1,
     shadowOffset: { width: 0, height: 5 },
     shadowRadius: 10,
     elevation: 5,
-    position: "relative", // needed for delete button
+    position: "relative", 
   },
   deleteButton: {
     position: "absolute",

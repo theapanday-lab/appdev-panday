@@ -75,7 +75,6 @@ export default function PetProfile() {
 
         <Text style={styles.sectionTitle}>Lifestyle</Text>
         <Text style={styles.label}>Favorite Food: <Text style={styles.value}>{pet.favoriteFood ?? "-"}</Text></Text>
-        <Text style={styles.label}>Personality: <Text style={styles.value}>{pet.personality ?? "-"}</Text></Text>
         <Text style={styles.label}>Added On: <Text style={styles.value}>{pet.dateAdded ?? "-"}</Text></Text>
       </View>
 
